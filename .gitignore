@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training outputs
+output/
+outputs/
+checkpoints/
+runs/
+tb_logs/
+wandb/
+
+# Model weights & LoRA adapters (proprietary — do not publish)
+*.bin
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+lora_adapter/
+
+# Legacy / archived code
+other/
+
+# DDL & SQL schema files (proprietary database structure)
+**/ddl.py
+**/ddl*.py
+*.ddl
+*.sql
+
+# Model cache
+cache/
+.cache/
+
+# Logs
+*.log
+nohup.out
+
+# Data (large files)
+*.jsonl
+data/*.json
+!configs/**/*.json
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Misc
+.ipynb_checkpoints/
+*.tmp
+*.bak

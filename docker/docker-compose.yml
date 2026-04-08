@@ -1,0 +1,65 @@
+version: "3.8"
+
+services:
+  train:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ../:/workspace/LongLoRA
+      - ${CACHE_DIR:-/tmp/cache}:/workspace/cache
+    entrypoint: ["bash", "scripts/train.sh"]
+
+  train-sft:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ../:/workspace/LongLoRA
+      - ${CACHE_DIR:-/tmp/cache}:/workspace/cache
+    entrypoint: ["bash", "scripts/train_sft.sh"]
+
+  eval:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ../:/workspace/LongLoRA
+      - ${CACHE_DIR:-/tmp/cache}:/workspace/cache
+    entrypoint: ["bash", "scripts/eval.sh"]
+
+  infer:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ../:/workspace/LongLoRA
+      - ${CACHE_DIR:-/tmp/cache}:/workspace/cache
+    entrypoint: ["bash", "scripts/infer.sh"]
+
+  dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ../:/workspace/LongLoRA
+      - ${CACHE_DIR:-/tmp/cache}:/workspace/cache
+    stdin_open: true
+    tty: true
